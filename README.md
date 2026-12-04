@@ -1,5 +1,7 @@
 # StrataIQ
 
+This repository preserves the earlier implementation. For the current code, methodology, and demo, visit [HarshDubey23/StrataIQ](https://github.com/HarshDubey23/StrataIQ).
+
 **Simulate the market. Validate the move.**
 
 StrataIQ lets an entrepreneur describe *any* local business, pick *any* searchable place, and test the decision before investing:
