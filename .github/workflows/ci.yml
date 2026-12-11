@@ -60,7 +60,6 @@ jobs:
     # Real calls to OpenStreetMap / WorldPop to prove the live data path works.
     # Public services can rate-limit, so this job is informative rather than blocking.
     runs-on: ubuntu-latest
-    continue-on-error: true
     env:
       RUN_LIVE: "1"
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
@@ -75,9 +74,13 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
-      - run: |
+      - id: live
+        continue-on-error: true
+        run: |
           set -o pipefail
           pytest -v -s -rA -m live tests/test_live.py 2>&1 | tee live.log
+      - if: steps.live.outcome == 'failure'
+        run: echo "::warning title=live-tests::Live provider checks failed, see live-summary. Not blocking."
       - if: always()
         run: |
           [ -f live.log ] || exit 0
